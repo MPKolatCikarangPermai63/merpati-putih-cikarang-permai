@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#7a1f32">
+  <title>Merpati Putih Cikarang Permai</title>
+
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+  <style>
+    :root {
+      --maroon: #7a1f32;
+      --maroon-dark: #541322;
+      --bg: #f5f5f6;
+      --text: #29272a;
+      --muted: #77727a;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    button { font: inherit; cursor: pointer; }
+
+    .hidden { display: none !important; }
+
+    .login-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 390px;
+      background: white;
+      border-radius: 22px;
+      padding: 30px 22px;
+      text-align: center;
+      box-shadow: 0 8px 30px #0000000d;
+    }
+
+    .logo {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      margin: 0 auto 18px;
+      background: var(--maroon);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    h1 { font-size: 22px; margin: 0 0 8px; }
+    .subtitle { color: var(--muted); font-size: 14px; line-height: 1.5; }
+
+    #googleButton {
+      display: flex;
+      justify-content: center;
+      margin-top: 28px;
+      min-height: 44px;
+    }
+
+    .message {
+      margin-top: 16px;
+      font-size: 13px;
+      color: var(--maroon);
+      line-height: 1.5;
+    }
+
+    .app-header {
+      background: var(--maroon);
+      color: white;
+      padding: 22px 20px 28px;
+      border-radius: 0 0 24px 24px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-small { font-size: 12px; opacity: .85; }
+    .app-title { font-size: 19px; font-weight: bold; margin-top: 5px; }
+
+    .logout {
+      border: 1px solid #ffffff80;
+      color: white;
+      background: transparent;
+      border-radius: 20px;
+      padding: 9px 13px;
+      font-size: 12px;
+    }
+
+    .welcome { margin-top: 25px; }
+    .welcome small { opacity: .8; }
+    .welcome h2 { margin: 5px 0; font-size: 23px; }
+
+    main {
+      max-width: 680px;
+      margin: auto;
+      padding: 18px 16px 100px;
+    }
+
+    .section-title { font-size: 17px; margin: 12px 0; }
+
+    .profile-card, .info-card {
+      background: white;
+      border-radius: 17px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 3px 14px #00000008;
+    }
+
+    .profile-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .profile-value { font-size: 15px; font-weight: bold; }
+    .role {
+      display: inline-block;
+      background: #f5e8eb;
+      color: var(--maroon);
+      border-radius: 20px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .menu-card {
+      background: white;
+      border: 0;
+      border-radius: 16px;
+      min-height: 105px;
+      padding: 16px;
+      text-align: left;
+      box-shadow: 0 3px 14px #00000008;
+    }
+
+    .menu-icon { font-size: 25px; display: block; margin-bottom: 12px; }
+    .menu-name { font-size: 14px; font-weight: bold; }
+    .menu-note { color: var(--muted); font-size: 11px; margin-top: 5px; }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: white;
+      box-shadow: 0 -3px 18px #0000000d;
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 5px calc(10px + env(safe-area-inset-bottom));
+    }
+
+    .nav-button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      padding: 5px 8px;
+    }
+
+    .nav-button span { display: block; font-size: 20px; margin-bottom: 4px; }
+    .nav-button.active { color: var(--maroon); font-weight: bold; }
+
+    .notice {
+      background: #fff6e7;
+      color: #79551b;
+      padding: 13px;
+      border-radius: 12px;
+      font-size: 12px;
+      line-height: 1.5;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <section id="loginPage" class="login-page">
+    <div class="login-card">
+      <div class="logo">MP</div>
+      <h1>MERPATI PUTIH</h1>
+      <div class="subtitle">
+        Cikarang Permai<br>
+        Sistem Informasi Organisasi
+      </div>
+
+      <div id="googleButton"></div>
+      <div id="loginMessage" class="message">
+        Silakan masuk menggunakan akun Google yang telah terdaftar.
+      </div>
+    </div>
+  </section>
+
+  <section id="appPage" class="hidden">
+    <header class="app-header">
+      <div class="header-top">
+        <div>
+          <div class="brand-small">SISTEM INFORMASI ORGANISASI</div>
+          <div class="app-title">MERPATI PUTIH</div>
+        </div>
+        <button class="logout" onclick="logout()">Keluar</button>
+      </div>
+
+      <div class="welcome">
+        <small>Selamat datang,</small>
+        <h2 id="welcomeName">Anggota</h2>
+        <small>Cikarang Permai</small>
+      </div>
+    </header>
+
+    <main>
+      <section id="dashboardSection">
+        <h3 class="section-title">Profil Akun</h3>
+        <div class="profile-card">
+          <div class="profile-label">Nama pengguna</div>
+          <div class="profile-value" id="profileName">-</div>
+          <br>
+          <div class="profile-label">Email Google</div>
+          <div class="profile-value" id="profileEmail">-</div>
+          <div class="role" id="profileRole">ANGGOTA</div>
+        </div>
+
+        <h3 class="section-title">Menu Organisasi</h3>
+        <div class="menu-grid">
+          <button class="menu-card" onclick="showSection('anggota')">
+            <span class="menu-icon">👥</span>
+            <span class="menu-name">Data Anggota</span>
+            <div class="menu-note">Informasi keanggotaan</div>
+          </button>
+
+          <button class="menu-card" onclick="showSection('absensi')">
+            <span class="menu-icon">📋</span>
+            <span class="menu-name">Absensi</span>
+            <div class="menu-note">Kehadiran kegiatan</div>
+          </button>
+
+          <button class="menu-card" onclick="showSection('kegiatan')">
+            <span class="menu-icon">📅</span>
+            <span class="menu-name">Kegiatan</span>
+            <div class="menu-note">Jadwal organisasi</div>
+          </button>
+
+          <button class="menu-card" onclick="showSection('keuangan')">
+            <span class="menu-icon">💰</span>
+            <span class="menu-name">Keuangan</span>
+            <div class="menu-note">Informasi kas organisasi</div>
+          </button>
+        </div>
+      </section>
+
+      <section id="otherSection" class="hidden">
+        <h3 class="section-title" id="otherTitle">Menu</h3>
+        <div class="info-card">
+          <strong id="otherHeading">Segera hadir</strong>
+          <p class="subtitle" id="otherDescription">
+            Modul ini akan dihubungkan dengan database pada tahap berikutnya.
+          </p>
+        </div>
+      </section>
+
+      <div class="notice">
+        Informasi organisasi ini hanya dapat diakses oleh akun yang telah
+        terdaftar dan diaktifkan oleh pengurus.
+      </div>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-button active" onclick="showSection('dashboard')">
+        <span>⌂</span>Beranda
+      </button>
+      <button class="nav-button" onclick="showSection('anggota')">
+        <span>♙</span>Anggota
+      </button>
+      <button class="nav-button" onclick="showSection('absensi')">
+        <span>▤</span>Absensi
+      </button>
+      <button class="nav-button" onclick="showSection('kegiatan')">
+        <span>▦</span>Kegiatan
+      </button>
+      <button class="nav-button" onclick="showSection('profil')">
+        <span>●</span>Profil
+      </button>
+    </nav>
+  </section>
+
+  <script>
+    const GOOGLE_CLIENT_ID =
+      "967341683956-5bv0g16n13vp9rvtanc6vsck0o2cap7j.apps.googleusercontent.com";
+
+    const API_URL =
+      "https://merpati-putih-api.mine72775.workers.dev";
+
+    window.onload = function () {
+      google.accounts.id.initialize({
+        client_id: GOOGLE_CLIENT_ID,
+        callback: handleGoogleLogin
+      });
+
+      google.accounts.id.renderButton(
+        document.getElementById("googleButton"),
+        {
+          theme: "outline",
+          size: "large",
+          shape: "pill",
+          text: "signin_with",
+          width: 280
+        }
+      );
+    };
+
+    async function handleGoogleLogin(response) {
+      const message = document.getElementById("loginMessage");
+      message.textContent = "Memeriksa akun Google...";
+
+      try {
+        const result = await fetch(API_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            action: "LOGIN_CHECK",
+            idToken: response.credential
+          })
+        });
+
+        const data = await result.json();
+
+        if (!result.ok || !data.success) {
+          throw new Error(data.message || "Login gagal.");
+        }
+
+        document.getElementById("welcomeName").textContent =
+          data.user.nama || "Anggota";
+
+        document.getElementById("profileName").textContent =
+          data.user.nama || "-";
+
+        document.getElementById("profileEmail").textContent =
+          data.user.email || "-";
+
+        document.getElementById("profileRole").textContent =
+          data.user.role || "ANGGOTA";
+
+        document.getElementById("loginPage").classList.add("hidden");
+        document.getElementById("appPage").classList.remove("hidden");
+
+      } catch (error) {
+        message.textContent = error.message;
+      }
+    }
+
+    function showSection(section) {
+      const dashboard = document.getElementById("dashboardSection");
+      const other = document.getElementById("otherSection");
+
+      dashboard.classList.toggle("hidden", section !== "dashboard");
+      other.classList.toggle("hidden", section === "dashboard");
+
+      const titles = {
+        anggota: "Data Anggota",
+        absensi: "Absensi",
+        kegiatan: "Kegiatan",
+        keuangan: "Keuangan",
+        profil: "Profil Pengguna"
+      };
+
+      if (section !== "dashboard") {
+        document.getElementById("otherTitle").textContent =
+          titles[section] || "Menu";
+
+        document.getElementById("otherHeading").textContent =
+          titles[section] || "Menu";
+
+        document.getElementById("otherDescription").textContent =
+          "Modul ini akan kita aktifkan dan hubungkan ke database pada tahap berikutnya.";
+      }
+
+      document.querySelectorAll(".nav-button").forEach(button => {
+        button.classList.remove("active");
+      });
+
+      const navIndex = {
+        dashboard: 0,
+        anggota: 1,
+        absensi: 2,
+        kegiatan: 3,
+        profil: 4
+      };
+
+      const buttons = document.querySelectorAll(".nav-button");
+      if (buttons[navIndex[section]]) {
+        buttons[navIndex[section]].classList.add("active");
+      }
+
+      window.scrollTo(0, 0);
+    }
+
+    function logout() {
+      google.accounts.id.disableAutoSelect();
+      document.getElementById("appPage").classList.add("hidden");
+      document.getElementById("loginPage").classList.remove("hidden");
+      document.getElementById("loginMessage").textContent =
+        "Kamu telah keluar. Silakan masuk kembali.";
+    }
+  </script>
+
+</body>
+</html>
