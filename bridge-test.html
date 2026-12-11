@@ -3,32 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Uji Bridge Merpati Putih</title>
+  <title>Uji Komunikasi Bridge</title>
   <style>
     body {
       font-family: Arial, sans-serif;
       padding: 20px;
       text-align: center;
     }
-
     iframe {
       width: 100%;
-      height: 300px;
+      height: 250px;
       border: 2px solid #800000;
       border-radius: 10px;
     }
-
     #status {
-      margin: 20px 0;
-      font-weight: bold;
+      padding: 15px;
+      background: #f3f3f3;
+      border-radius: 8px;
+      overflow-wrap: anywhere;
     }
   </style>
 </head>
 <body>
 
-  <h2>Pengujian Bridge Merpati Putih</h2>
-
-  <p id="status">Sedang menghubungkan ke Apps Script...</p>
+  <h2>Uji Komunikasi Bridge</h2>
+  <p id="status">Menunggu Bridge...</p>
 
   <iframe
     id="bridgeFrame"
@@ -39,16 +38,27 @@
     const frame = document.getElementById("bridgeFrame");
     const status = document.getElementById("status");
 
-    frame.onload = function() {
-      status.textContent =
-        "Bridge berhasil dimuat di dalam GitHub Pages.";
-      status.style.color = "green";
-    };
+    const BRIDGE_ORIGIN = "https://script.google.com";
 
-    frame.onerror = function() {
+    let bridgeReady = false;
+
+    window.addEventListener("message", function(event) {
+      if (event.origin !== BRIDGE_ORIGIN) return;
+
+      if (event.data?.action === "BRIDGE_TEST_REPLY") {
+        status.textContent = "BERHASIL: Pesan diterima dari Bridge!";
+        status.style.color = "green";
+      }
+    });
+
+    frame.onload = function() {
+      bridgeReady = true;
       status.textContent =
-        "Bridge gagal dimuat.";
-      status.style.color = "red";
+        "Bridge dimuat. Menunggu balasan komunikasi...";
+      
+      frame.contentWindow.postMessage({
+        action: "BRIDGE_TEST"
+      }, BRIDGE_ORIGIN);
     };
   </script>
 
