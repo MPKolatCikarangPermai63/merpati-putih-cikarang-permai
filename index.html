@@ -2,433 +2,368 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#7a1f32">
-  <title>Merpati Putih Cikarang Permai</title>
-
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
-
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b50">
+  <title>Absensi Merpati Putih</title>
+  <script src="https://unpkg.com/html5-qrcode"></script>
   <style>
-    :root {
-      --maroon: #7a1f32;
-      --maroon-dark: #541322;
-      --bg: #f5f5f6;
-      --text: #29272a;
-      --muted: #77727a;
-      --white: #ffffff;
-    }
-
     * { box-sizing: border-box; }
-
     body {
       margin: 0;
+      padding: 20px 14px;
+      background: #f1f4f8;
+      color: #263445;
       font-family: Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
     }
-
-    button { font: inherit; cursor: pointer; }
-
-    .hidden { display: none !important; }
-
-    .login-page {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-    }
-
-    .login-card {
-      width: 100%;
-      max-width: 390px;
-      background: white;
-      border-radius: 22px;
-      padding: 30px 22px;
-      text-align: center;
-      box-shadow: 0 8px 30px #0000000d;
-    }
-
-    .logo {
-      width: 82px;
-      height: 82px;
-      border-radius: 50%;
-      margin: 0 auto 18px;
-      background: var(--maroon);
-      color: white;
-      display: grid;
-      place-items: center;
-      font-size: 28px;
-      font-weight: bold;
-    }
-
-    h1 { font-size: 22px; margin: 0 0 8px; }
-    .subtitle { color: var(--muted); font-size: 14px; line-height: 1.5; }
-
-    #googleButton {
-      display: flex;
-      justify-content: center;
-      margin-top: 28px;
-      min-height: 44px;
-    }
-
-    .message {
-      margin-top: 16px;
-      font-size: 13px;
-      color: var(--maroon);
-      line-height: 1.5;
-    }
-
-    .app-header {
-      background: var(--maroon);
-      color: white;
-      padding: 22px 20px 28px;
-      border-radius: 0 0 24px 24px;
-    }
-
-    .header-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .brand-small { font-size: 12px; opacity: .85; }
-    .app-title { font-size: 19px; font-weight: bold; margin-top: 5px; }
-
-    .logout {
-      border: 1px solid #ffffff80;
-      color: white;
-      background: transparent;
-      border-radius: 20px;
-      padding: 9px 13px;
-      font-size: 12px;
-    }
-
-    .welcome { margin-top: 25px; }
-    .welcome small { opacity: .8; }
-    .welcome h2 { margin: 5px 0; font-size: 23px; }
-
-    main {
-      max-width: 680px;
+    .container {
+      max-width: 480px;
       margin: auto;
-      padding: 18px 16px 100px;
     }
-
-    .section-title { font-size: 17px; margin: 12px 0; }
-
-    .profile-card, .info-card {
+    .header {
+      background: #102b50;
+      color: white;
+      padding: 22px;
+      border-radius: 18px;
+      text-align: center;
+      border-bottom: 4px solid #d6ad55;
+    }
+    .header h2 { margin: 0 0 7px; }
+    .header p { margin: 0; font-size: 12px; opacity: .8; }
+    .card {
       background: white;
-      border-radius: 17px;
-      padding: 18px;
-      margin-bottom: 14px;
-      box-shadow: 0 3px 14px #00000008;
+      padding: 20px;
+      border-radius: 16px;
+      margin-top: 16px;
+      box-shadow: 0 3px 15px #142b5010;
     }
-
-    .profile-label {
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 5px;
-    }
-
-    .profile-value { font-size: 15px; font-weight: bold; }
-    .role {
-      display: inline-block;
-      background: #f5e8eb;
-      color: var(--maroon);
-      border-radius: 20px;
-      padding: 6px 12px;
+    label {
+      display: block;
       font-size: 12px;
       font-weight: bold;
-      margin-top: 10px;
+      margin: 12px 0 7px;
     }
-
-    .menu-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-
-    .menu-card {
-      background: white;
-      border: 0;
-      border-radius: 16px;
-      min-height: 105px;
-      padding: 16px;
-      text-align: left;
-      box-shadow: 0 3px 14px #00000008;
-    }
-
-    .menu-icon { font-size: 25px; display: block; margin-bottom: 12px; }
-    .menu-name { font-size: 14px; font-weight: bold; }
-    .menu-note { color: var(--muted); font-size: 11px; margin-top: 5px; }
-
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: white;
-      box-shadow: 0 -3px 18px #0000000d;
-      display: flex;
-      justify-content: space-around;
-      padding: 10px 5px calc(10px + env(safe-area-inset-bottom));
-    }
-
-    .nav-button {
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      font-size: 11px;
-      padding: 5px 8px;
-    }
-
-    .nav-button span { display: block; font-size: 20px; margin-bottom: 4px; }
-    .nav-button.active { color: var(--maroon); font-weight: bold; }
-
-    .notice {
-      background: #fff6e7;
-      color: #79551b;
+    input {
+      width: 100%;
       padding: 13px;
-      border-radius: 12px;
-      font-size: 12px;
-      line-height: 1.5;
-      margin-top: 15px;
+      border: 1px solid #d8dee8;
+      border-radius: 9px;
+      font-size: 15px;
     }
+    button {
+      width: 100%;
+      border: 0;
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 12px;
+      background: #102b50;
+      color: white;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button.gold { background: #c39a43; color: #172b45; }
+    button.secondary { background: #e8edf3; color: #102b50; }
+    button:disabled { opacity: .5; }
+    .hidden { display: none !important; }
+    .muted { color: #7b8491; font-size: 12px; line-height: 1.5; }
+    #reader {
+      width: 100%;
+      margin-top: 15px;
+      overflow: hidden;
+      border-radius: 12px;
+    }
+    .result {
+      margin-top: 15px;
+      padding: 15px;
+      border-radius: 12px;
+      line-height: 1.6;
+      font-size: 13px;
+    }
+    .success { background: #e8f7ed; color: #176b37; }
+    .error { background: #fff0f0; color: #a32222; }
+    .info { background: #edf3fc; color: #204c83; }
+    .member-name { font-size: 19px; font-weight: bold; }
+    .footer { text-align: center; margin: 22px 0; }
   </style>
 </head>
-
 <body>
+<div class="container">
 
-  <section id="loginPage" class="login-page">
-    <div class="login-card">
-      <div class="logo">MP</div>
-      <h1>MERPATI PUTIH</h1>
-      <div class="subtitle">
-        Cikarang Permai<br>
-        Sistem Informasi Organisasi
-      </div>
+  <div class="header">
+    <h2>MERPATI PUTIH</h2>
+    <p>CIKARANG PERMAI · SISTEM ABSENSI</p>
+  </div>
 
-      <div id="googleButton"></div>
-      <div id="loginMessage" class="message">
-        Silakan masuk menggunakan akun Google yang telah terdaftar.
-      </div>
+  <div class="card" id="loginCard">
+    <h3>Login Pengurus</h3>
+    <p class="muted">Masuk menggunakan email yang sudah terdaftar pada aplikasi Merpati Putih.</p>
+
+    <div id="emailStep">
+      <label>EMAIL PENGURUS</label>
+      <input id="email" type="email" placeholder="Masukkan email">
+      <button onclick="requestOtp()">KIRIM KODE OTP</button>
     </div>
-  </section>
 
-  <section id="appPage" class="hidden">
-    <header class="app-header">
-      <div class="header-top">
-        <div>
-          <div class="brand-small">SISTEM INFORMASI ORGANISASI</div>
-          <div class="app-title">MERPATI PUTIH</div>
-        </div>
-        <button class="logout" onclick="logout()">Keluar</button>
+    <div id="otpStep" class="hidden">
+      <label>KODE OTP</label>
+      <input id="otp" inputmode="numeric" maxlength="6" placeholder="Masukkan 6 digit OTP">
+      <button class="gold" onclick="verifyOtp()">VERIFIKASI LOGIN</button>
+      <button class="secondary" onclick="backToEmail()">Ganti Email</button>
+    </div>
+
+    <div id="loginMessage"></div>
+  </div>
+
+  <div class="card hidden" id="scannerCard">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <h3 style="margin:0">Scan Kehadiran</h3>
+        <p class="muted" id="officerName"></p>
       </div>
+      <button style="width:auto;margin:0;padding:9px 13px" onclick="logout()">Keluar</button>
+    </div>
 
-      <div class="welcome">
-        <small>Selamat datang,</small>
-        <h2 id="welcomeName">Anggota</h2>
-        <small>Cikarang Permai</small>
-      </div>
-    </header>
+    <p class="muted">
+      Arahkan kamera ke QR Code pada kartu anggota. Tanggal dan waktu kehadiran akan dicatat otomatis.
+    </p>
 
-    <main>
-      <section id="dashboardSection">
-        <h3 class="section-title">Profil Akun</h3>
-        <div class="profile-card">
-          <div class="profile-label">Nama pengguna</div>
-          <div class="profile-value" id="profileName">-</div>
-          <br>
-          <div class="profile-label">Email Google</div>
-          <div class="profile-value" id="profileEmail">-</div>
-          <div class="role" id="profileRole">ANGGOTA</div>
-        </div>
+    <button id="startBtn" class="gold" onclick="startScanner()">📷 MULAI SCAN</button>
+    <button id="stopBtn" class="secondary hidden" onclick="stopScanner()">HENTIKAN KAMERA</button>
 
-        <h3 class="section-title">Menu Organisasi</h3>
-        <div class="menu-grid">
-          <button class="menu-card" onclick="showSection('anggota')">
-            <span class="menu-icon">👥</span>
-            <span class="menu-name">Data Anggota</span>
-            <div class="menu-note">Informasi keanggotaan</div>
-          </button>
+    <div id="reader"></div>
+    <div id="scanResult"></div>
+  </div>
 
-          <button class="menu-card" onclick="showSection('absensi')">
-            <span class="menu-icon">📋</span>
-            <span class="menu-name">Absensi</span>
-            <div class="menu-note">Kehadiran kegiatan</div>
-          </button>
+  <div class="footer muted">Merpati Putih Cikarang Permai</div>
+</div>
 
-          <button class="menu-card" onclick="showSection('kegiatan')">
-            <span class="menu-icon">📅</span>
-            <span class="menu-name">Kegiatan</span>
-            <div class="menu-note">Jadwal organisasi</div>
-          </button>
+<!-- Form POST ke Apps Script, respons diperiksa melalui polling -->
+<iframe name="apiFrame" class="hidden"></iframe>
+<form id="apiForm" method="POST" target="apiFrame" class="hidden">
+  <input name="action">
+  <input name="requestId">
+  <input name="email">
+  <input name="otp">
+  <input name="token">
+  <input name="qrToken">
+</form>
 
-          <button class="menu-card" onclick="showSection('keuangan')">
-            <span class="menu-icon">💰</span>
-            <span class="menu-name">Keuangan</span>
-            <div class="menu-note">Informasi kas organisasi</div>
-          </button>
-        </div>
-      </section>
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbwjPTHGO5MZtBdg9Bf6VmX4eYFbV-SfmY-inv_9St0mynMfoZzTCgnTBwZH4I213zGl/exec";
 
-      <section id="otherSection" class="hidden">
-        <h3 class="section-title" id="otherTitle">Menu</h3>
-        <div class="info-card">
-          <strong id="otherHeading">Segera hadir</strong>
-          <p class="subtitle" id="otherDescription">
-            Modul ini akan dihubungkan dengan database pada tahap berikutnya.
-          </p>
-        </div>
-      </section>
+let sessionToken = sessionStorage.getItem("mp_scan_token") || "";
+let scanner = null;
+let scanBusy = false;
+let lastScanText = "";
 
-      <div class="notice">
-        Informasi organisasi ini hanya dapat diakses oleh akun yang telah
-        terdaftar dan diaktifkan oleh pengurus.
-      </div>
-    </main>
+function showMessage(id, message, type) {
+  document.getElementById(id).innerHTML =
+    `<div class="result ${type}">${message}</div>`;
+}
 
-    <nav class="bottom-nav">
-      <button class="nav-button active" onclick="showSection('dashboard')">
-        <span>⌂</span>Beranda
-      </button>
-      <button class="nav-button" onclick="showSection('anggota')">
-        <span>♙</span>Anggota
-      </button>
-      <button class="nav-button" onclick="showSection('absensi')">
-        <span>▤</span>Absensi
-      </button>
-      <button class="nav-button" onclick="showSection('kegiatan')">
-        <span>▦</span>Kegiatan
-      </button>
-      <button class="nav-button" onclick="showSection('profil')">
-        <span>●</span>Profil
-      </button>
-    </nav>
-  </section>
+function apiPost(action, data = {}) {
+  return new Promise((resolve, reject) => {
+    const requestId = crypto.randomUUID
+      ? crypto.randomUUID()
+      : Date.now() + "_" + Math.random().toString(36).slice(2);
 
-  <script>
-    const GOOGLE_CLIENT_ID =
-      "967341683956-5bv0g16n13vp9rvtanc6vsck0o2cap7j.apps.googleusercontent.com";
+    const form = document.getElementById("apiForm");
+    form.action = API_URL;
 
-    const API_URL =
-      "https://merpati-putih-api.mine72775.workers.dev";
+    form.elements.action.value = action;
+    form.elements.requestId.value = requestId;
+    form.elements.email.value = data.email || "";
+    form.elements.otp.value = data.otp || "";
+    form.elements.token.value = data.token || "";
+    form.elements.qrToken.value = data.qrToken || "";
 
-    window.onload = function () {
-      google.accounts.id.initialize({
-        client_id: GOOGLE_CLIENT_ID,
-        callback: handleGoogleLogin
-      });
+    let finished = false;
+    let attempts = 0;
 
-      google.accounts.id.renderButton(
-        document.getElementById("googleButton"),
-        {
-          theme: "outline",
-          size: "large",
-          shape: "pill",
-          text: "signin_with",
-          width: 280
-        }
-      );
+    window.scannerReceive = function(result) {
+      if (finished) return;
+
+      if (result && result.pending) return;
+
+      finished = true;
+      clearInterval(poller);
+      delete window.scannerReceive;
+      resolve(result);
     };
 
-    async function handleGoogleLogin(response) {
-      const message = document.getElementById("loginMessage");
-      message.textContent = "Memeriksa akun Google...";
+    form.submit();
 
-      try {
-        const result = await fetch(API_URL, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({
-            action: "LOGIN_CHECK",
-            idToken: response.credential
-          })
-        });
+    const poller = setInterval(() => {
+      attempts++;
 
-        const data = await result.json();
+      const script = document.createElement("script");
+      script.src = API_URL +
+        "?api=scanner&poll=" + encodeURIComponent(requestId) +
+        "&callback=scannerReceive&t=" + Date.now();
 
-        if (!result.ok || !data.success) {
-          throw new Error(data.message || "Login gagal.");
-        }
+      script.onerror = () => script.remove();
+      script.onload = () => script.remove();
+      document.body.appendChild(script);
 
-        document.getElementById("welcomeName").textContent =
-          data.user.nama || "Anggota";
-
-        document.getElementById("profileName").textContent =
-          data.user.nama || "-";
-
-        document.getElementById("profileEmail").textContent =
-          data.user.email || "-";
-
-        document.getElementById("profileRole").textContent =
-          data.user.role || "ANGGOTA";
-
-        document.getElementById("loginPage").classList.add("hidden");
-        document.getElementById("appPage").classList.remove("hidden");
-
-      } catch (error) {
-        message.textContent = error.message;
+      if (attempts >= 20 && !finished) {
+        finished = true;
+        clearInterval(poller);
+        delete window.scannerReceive;
+        reject(new Error("Server tidak merespons. Coba kembali."));
       }
+    }, 700);
+  });
+}
+
+async function requestOtp() {
+  const email = document.getElementById("email").value.trim();
+
+  if (!email) {
+    showMessage("loginMessage", "Masukkan email terlebih dahulu.", "error");
+    return;
+  }
+
+  showMessage("loginMessage", "Mengirim OTP...", "info");
+
+  try {
+    const result = await apiPost("sendOtp", { email });
+
+    if (!result.success) throw new Error(result.message);
+
+    document.getElementById("emailStep").classList.add("hidden");
+    document.getElementById("otpStep").classList.remove("hidden");
+    showMessage("loginMessage", "Kode OTP telah dikirim. Periksa email dan folder Spam.", "success");
+  } catch (error) {
+    showMessage("loginMessage", error.message, "error");
+  }
+}
+
+async function verifyOtp() {
+  const email = document.getElementById("email").value.trim();
+  const otp = document.getElementById("otp").value.trim();
+
+  if (!otp) {
+    showMessage("loginMessage", "Masukkan kode OTP.", "error");
+    return;
+  }
+
+  showMessage("loginMessage", "Memverifikasi...", "info");
+
+  try {
+    const result = await apiPost("verifyOtp", { email, otp });
+
+    if (!result.success) throw new Error(result.message);
+
+    sessionToken = result.token;
+    sessionStorage.setItem("mp_scan_token", sessionToken);
+
+    document.getElementById("loginCard").classList.add("hidden");
+    document.getElementById("scannerCard").classList.remove("hidden");
+    document.getElementById("officerName").textContent =
+      "Login: " + (result.user.nama || result.user.email || email);
+  } catch (error) {
+    showMessage("loginMessage", error.message, "error");
+  }
+}
+
+function backToEmail() {
+  document.getElementById("emailStep").classList.remove("hidden");
+  document.getElementById("otpStep").classList.add("hidden");
+  document.getElementById("loginMessage").innerHTML = "";
+}
+
+async function startScanner() {
+  if (!sessionToken) return;
+
+  if (!window.Html5Qrcode) {
+    showMessage("scanResult", "Library scanner gagal dimuat. Periksa koneksi internet.", "error");
+    return;
+  }
+
+  try {
+    scanner = new Html5Qrcode("reader");
+
+    await scanner.start(
+      { facingMode: "environment" },
+      { fps: 10, qrbox: { width: 230, height: 230 } },
+      onQrScanned,
+      () => {}
+    );
+
+    document.getElementById("startBtn").classList.add("hidden");
+    document.getElementById("stopBtn").classList.remove("hidden");
+    showMessage("scanResult", "Kamera aktif. Silakan pindai QR anggota.", "info");
+  } catch (error) {
+    showMessage("scanResult",
+      "Kamera gagal dibuka: " + (error.message || error) +
+      "<br>Pastikan izin kamera Chrome diaktifkan dan halaman dibuka melalui HTTPS.",
+      "error");
+  }
+}
+
+async function onQrScanned(decodedText) {
+  if (scanBusy || decodedText === lastScanText) return;
+
+  scanBusy = true;
+  lastScanText = decodedText;
+
+  showMessage("scanResult", "Memeriksa QR anggota...", "info");
+
+  try {
+    const result = await apiPost("scan", {
+      token: sessionToken,
+      qrToken: decodedText
+    });
+
+    if (result.success) {
+      showMessage("scanResult",
+        `<div>✓ ABSENSI BERHASIL</div>
+         <div class="member-name">${escapeHtml(result.nama)}</div>
+         Nomor anggota: ${escapeHtml(result.noAnggota || "-")}<br>
+         Tanggal: ${escapeHtml(result.tanggal)}<br>
+         Waktu: ${escapeHtml(result.waktu)}`,
+        "success");
+    } else {
+      showMessage("scanResult",
+        escapeHtml(result.message || "Absensi gagal."),
+        "error");
     }
+  } catch (error) {
+    showMessage("scanResult", escapeHtml(error.message), "error");
+  }
 
-    function showSection(section) {
-      const dashboard = document.getElementById("dashboardSection");
-      const other = document.getElementById("otherSection");
+  setTimeout(() => {
+    scanBusy = false;
+    lastScanText = "";
+  }, 2500);
+}
 
-      dashboard.classList.toggle("hidden", section !== "dashboard");
-      other.classList.toggle("hidden", section === "dashboard");
+async function stopScanner() {
+  if (scanner) {
+    try {
+      await scanner.stop();
+      await scanner.clear();
+    } catch (error) {}
+    scanner = null;
+  }
 
-      const titles = {
-        anggota: "Data Anggota",
-        absensi: "Absensi",
-        kegiatan: "Kegiatan",
-        keuangan: "Keuangan",
-        profil: "Profil Pengguna"
-      };
+  document.getElementById("startBtn").classList.remove("hidden");
+  document.getElementById("stopBtn").classList.add("hidden");
+}
 
-      if (section !== "dashboard") {
-        document.getElementById("otherTitle").textContent =
-          titles[section] || "Menu";
+async function logout() {
+  await stopScanner();
+  sessionStorage.removeItem("mp_scan_token");
+  sessionToken = "";
+  location.reload();
+}
 
-        document.getElementById("otherHeading").textContent =
-          titles[section] || "Menu";
-
-        document.getElementById("otherDescription").textContent =
-          "Modul ini akan kita aktifkan dan hubungkan ke database pada tahap berikutnya.";
-      }
-
-      document.querySelectorAll(".nav-button").forEach(button => {
-        button.classList.remove("active");
-      });
-
-      const navIndex = {
-        dashboard: 0,
-        anggota: 1,
-        absensi: 2,
-        kegiatan: 3,
-        profil: 4
-      };
-
-      const buttons = document.querySelectorAll(".nav-button");
-      if (buttons[navIndex[section]]) {
-        buttons[navIndex[section]].classList.add("active");
-      }
-
-      window.scrollTo(0, 0);
-    }
-
-    function logout() {
-      google.accounts.id.disableAutoSelect();
-      document.getElementById("appPage").classList.add("hidden");
-      document.getElementById("loginPage").classList.remove("hidden");
-      document.getElementById("loginMessage").textContent =
-        "Kamu telah keluar. Silakan masuk kembali.";
-    }
-  </script>
-
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;",
+    '"':"&quot;", "'":"&#39;"
+  })[c]);
+}
+</script>
 </body>
 </html>
