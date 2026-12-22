@@ -301,41 +301,122 @@ async function startScanner() {
   }
 }
 
+
+let pendingQrToken = "";
+let pendingMember = null;
+
 async function onQrScanned(decodedText) {
-  if (scanBusy || decodedText === lastScanText) return;
+  if (scanBusy || pendingQrToken) return;
 
   scanBusy = true;
-  lastScanText = decodedText;
+  pendingQrToken = decodedText;
 
-  showMessage("scanResult", "Memeriksa QR anggota...", "info");
+  showMessage("scanResult", "Sedang mencari data anggota...", "info");
 
   try {
-    const result = await apiPost("scan", {
+    const result = await apiPost("preview", {
       token: sessionToken,
       qrToken: decodedText
     });
 
-    if (result.success) {
+    if (!result.success) {
+      pendingQrToken = "";
+      scanBusy = false;
+
       showMessage("scanResult",
-        `<div>✓ ABSENSI BERHASIL</div>
-         <div class="member-name">${escapeHtml(result.nama)}</div>
-         Nomor anggota: ${escapeHtml(result.noAnggota || "-")}<br>
-         Tanggal: ${escapeHtml(result.tanggal)}<br>
-         Waktu: ${escapeHtml(result.waktu)}`,
-        "success");
+        escapeHtml(result.message || "Anggota tidak ditemukan."),
+        "error");
+      return;
+    }
+
+    pendingMember = result;
+
+    document.getElementById("scanResult").innerHTML = `
+      <div class="result info">
+        <div style="font-weight:bold;font-size:16px;margin-bottom:12px">
+          DATA ANGGOTA DITEMUKAN
+        </div>
+
+        <div class="member-name">
+          ${escapeHtml(result.nama)}
+        </div>
+
+        <div style="margin-top:10px">
+          Nomor Anggota: ${escapeHtml(result.noAnggota || "-")}<br>
+          ID Anggota: ${escapeHtml(result.anggotaId || "-")}
+        </div>
+
+        <div style="margin-top:12px;font-weight:bold">
+          Pastikan data anggota sudah benar sebelum mengirim absensi.
+        </div>
+      </div>
+
+      <button class="gold" onclick="confirmAttendance()">
+        ✓ KIRIM ABSENSI
+      </button>
+
+      <button class="secondary" onclick="cancelAttendance()">
+        BATAL
+      </button>
+    `;
+
+  } catch (error) {
+    pendingQrToken = "";
+    scanBusy = false;
+
+    showMessage("scanResult", escapeHtml(error.message), "error");
+  }
+}
+
+async function confirmAttendance() {
+  if (!pendingQrToken || !pendingMember) return;
+
+  const buttons = document.querySelectorAll("#scanResult button");
+  buttons.forEach(button => button.disabled = true);
+
+  showMessage("scanResult", "Sedang menyimpan absensi...", "info");
+
+  try {
+    const result = await apiPost("scan", {
+      token: sessionToken,
+      qrToken: pendingQrToken
+    });
+
+    if (result.success) {
+      showMessage("scanResult", `
+        <div style="font-size:17px;font-weight:bold">
+          ✓ ABSENSI BERHASIL DIKIRIM
+        </div>
+        <div class="member-name">${escapeHtml(result.nama)}</div>
+        Nomor Anggota: ${escapeHtml(result.noAnggota || "-")}<br>
+        Tanggal: ${escapeHtml(result.tanggal)}<br>
+        Waktu: ${escapeHtml(result.waktu)}<br>
+        <strong>Data sudah tersimpan di Spreadsheet.</strong>
+      `, "success");
+
     } else {
       showMessage("scanResult",
-        escapeHtml(result.message || "Absensi gagal."),
+        escapeHtml(result.message || "Absensi gagal disimpan."),
         "error");
     }
+
   } catch (error) {
     showMessage("scanResult", escapeHtml(error.message), "error");
   }
 
-  setTimeout(() => {
-    scanBusy = false;
-    lastScanText = "";
-  }, 2500);
+  pendingQrToken = "";
+  pendingMember = null;
+  scanBusy = false;
+}
+
+function cancelAttendance() {
+  pendingQrToken = "";
+  pendingMember = null;
+  scanBusy = false;
+
+  showMessage("scanResult",
+    "Scan dibatalkan. Silakan pindai QR anggota berikutnya.",
+    "info");
 }
 
 async function stopScanner() {
